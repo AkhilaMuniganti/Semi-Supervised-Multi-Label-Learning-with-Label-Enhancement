@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SMLE | Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">SMLE System</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('login') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>System Analytics & SSL Performance</h2>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Total Detections</h4>
+                <p class="stat-num">{{ total }}</p>
+            </div>
+            <div class="stat-card accent">
+                <h4>Enhanced Labels</h4>
+                <p class="stat-num">{{ enhanced }}</p>
+                <small>Algorithm 2 Progress</small>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div id="plot-div"></div>
+        </div>
+    </div>
+
+    <script>
+        var graph = {{ graphJSON | safe }};
+        Plotly.newPlot('plot-div', graph.data, graph.layout);
+    </script>
+</body>
+</html>

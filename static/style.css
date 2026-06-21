@@ -1,0 +1,122 @@
+/* SMLE System - Nordic Deep Forest Theme */
+:root {
+    --bg-dark: #1a1c1e;         /* Deep Charcoal */
+    --card-bg: #232629;         /* Lighter Gunmetal */
+    --accent: #10b981;          /* Emerald Green */
+    --success: #34d399;         /* Mint */
+    --text-primary: #eceef0;    /* Off-white */
+    --text-secondary: #9ea3ae;  /* Muted Grey */
+    --border: #31353a;          /* Soft separation */
+    --ai-highlight: rgba(239, 68, 68, 0.2); /* Muted Red */
+    --human-highlight: rgba(16, 185, 129, 0.2); /* Muted Emerald */
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Navigation - Same Layout, Refined Borders */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--card-bg);
+    border-bottom: 2px solid var(--border);
+}
+
+.nav-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--success);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--success);
+}
+
+/* Auth Cards - Deep Shadow & Rounded */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 380px;
+    border: 1px solid var(--border);
+}
+
+/* Form Elements - Inset Look */
+input, textarea {
+    width: 100%;
+    background: #141618; /* Darker than background for depth */
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #111;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.1s active;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+}
+
+/* Stats - Card Variation */
+.stat-card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid var(--accent); /* Bottom border instead of top */
+}
+
+.stat-num {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--success);
+}
+
+/* Heatmap - Subtler highlights */
+.word-span {
+    padding: 1px 3px;
+    border-bottom: 2px solid transparent;
+}

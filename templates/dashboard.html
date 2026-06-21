@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SMLE | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">SMLE System</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('login') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="input-section">
+            <h2>Multi-Label AI Detector</h2>
+            <form method="POST">
+                <textarea name="text_content" placeholder="Paste text here for analysis..." required></textarea>
+                <button type="submit" class="btn-primary">Analyze Text</button>
+            </form>
+        </section>
+
+        {% if data %}
+        <div class="results-container">
+            <div class="result-card labels-card">
+                <h3>Classification Results</h3>
+                {% for label, score in data.labels.items() %}
+                <div class="label-row">
+                    <span class="label-name">{{ label }}</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ score * 100 }}%"></div>
+                    </div>
+                    <span class="label-val">{{ (score * 100)|round(1) }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="result-card xai-card">
+                <h3>Explainability (SHAP Heatmap)</h3>
+                <div class="heatmap">
+                    {% for item in data.highlights %}
+                    <span class="word-span" style="background-color: {{ 'rgba(255, 69, 58, ' ~ item.score|abs ~ ')' if item.score > 0 else 'rgba(56, 189, 248, ' ~ item.score|abs ~ ')' }}">
+                        {{ item.word }}
+                    </span>
+                    {% endfor %}
+                </div>
+                <div class="legend">
+                    <small><span class="dot ai-dot"></span> AI Indicator</small>
+                    <small><span class="dot human-dot"></span> Human Indicator</small>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
